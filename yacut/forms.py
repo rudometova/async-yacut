@@ -31,7 +31,7 @@ class FileForm(FlaskForm):
         'Выберите файлы',
         validators=[
             DataRequired(message='Выберите хотя бы один файл'),
-            FileAllowed(['jpg', 'jpeg', 'png', 'gif', 'bmp'], 
+            FileAllowed(['jpg', 'jpeg', 'png', 'gif', 'bmp'],
                         message='Разрешены только изображения!')
         ]
     )
