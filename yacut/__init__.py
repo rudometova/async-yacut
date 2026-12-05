@@ -1,5 +1,3 @@
-# yacut/__init__.py
-
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from settings import Config

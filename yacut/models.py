@@ -1,5 +1,11 @@
+import random
+import string
 from datetime import datetime
+
 from yacut import db
+
+# Символы для генерации (буквы + цифры)
+CHARS = string.ascii_letters + string.digits
 
 
 class URLMap(db.Model):
@@ -13,3 +19,13 @@ class URLMap(db.Model):
             url=self.original,
             short_link=self.short
         )
+
+    @staticmethod
+    def get_unique_short_id():
+        """Генерирует уникальный короткий ID длиной 6 символов."""
+        while True:
+            # Генерируем 6 случайных символов
+            short_id = ''.join(random.choices(CHARS, k=6))
+            # Проверяем, есть ли уже такой в базе
+            if not URLMap.query.filter_by(short=short_id).first():
+                return short_id
