@@ -1,5 +1,3 @@
-# yacut/views.py
-
 from flask import flash, redirect, render_template, url_for
 from yacut import app, db
 from yacut.forms import URLForm, FileForm
