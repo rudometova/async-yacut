@@ -6,3 +6,5 @@ app = Flask(__name__)
 app.config.from_object(Config)
 
 db = SQLAlchemy(app)
+
+from yacut import api_views, error_handlers, views 
