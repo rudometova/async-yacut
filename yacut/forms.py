@@ -19,7 +19,7 @@ class URLForm(FlaskForm):
             Length(max=16, message='Длина не должна превышать 16 символов'),
             Regexp(
                 r'^[a-zA-Z0-9]+$',
-                message='Используйте только латинские буквы и цифры'
+                message='Укажите только латинские буквы и цифры'
             )
         ]
     )
@@ -29,6 +29,10 @@ class URLForm(FlaskForm):
 class FileForm(FlaskForm):
     files = MultipleFileField(
         'Выберите файлы',
-        validators=[DataRequired(message='Выберите хотя бы один файл')]
+        validators=[
+            DataRequired(message='Выберите хотя бы один файл'),
+            FileAllowed(['jpg', 'jpeg', 'png', 'gif', 'bmp'], 
+                        message='Разрешены только изображения!')
+        ]
     )
     submit = SubmitField('Загрузить')

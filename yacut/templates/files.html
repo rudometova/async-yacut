@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="container my-5 px-4">
+    <h1 class="text-center">Загрузка файлов</h1>
+    <p class="text-center my-4">
+      Выберите файлы для загрузки на Яндекс.Диск
+    </p>
+
+    <div class="container">
+      <div class="row my-3">
+        <div class="col-sm"></div>
+        <div class="col-sm">
+          <!-- Форма для загрузки файлов -->
+          <!-- ВАЖНО: enctype="multipart/form-data" -->
+          <form method="POST" enctype="multipart/form-data" novalidate>
+            {{ form.csrf_token }}
+            
+            <div>
+              {{ form.files(class="form-control form-control-lg py-2 mb-3") }}
+              {% if form.files.errors %}
+                <p><span style="color:red">
+                  {% for error in form.files.errors %}{{ error }}{% endfor %}
+                </span></p>
+              {% endif %}
+              
+              {{ form.submit(class="btn btn-primary") }}
+            </div>
+          </form>
+        </div>
+        <div class="col-sm"></div>
+      </div>
+    </div>
+
+    <!-- Блок для вывода результатов загрузки -->
+    <div class="container mt-5">
+      <div class="row">
+        <div class="col-sm"></div>
+        <div class="col-sm">
+          <!-- Если есть загруженные файлы, выводим таблицу -->
+          {% if results %}
+            <h5 class="text-center">Загруженные файлы:</h5>
+            <table class="table table-bordered mt-3">
+              <thead>
+                <tr>
+                  <th>Имя файла</th>
+                  <th>Короткая ссылка</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in results %}
+                  <tr>
+                    <td>{{ item.filename }}</td>
+                    <td>
+                      <a href="{{ item.short_link }}" target="_blank" rel="noreferrer">{{ item.short_link }}</a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          {% endif %}
+        </div>
+        <div class="col-sm"></div>
+      </div>
+    </div>
+
+  </section>
+{% endblock %}
