@@ -1,45 +1,35 @@
 import asyncio
 import urllib
 import aiohttp
+from http import HTTPStatus
 from flask import current_app
-
-API_HOST = 'https://cloud-api.yandex.net/'
-API_VERSION = 'v1'
-REQUEST_UPLOAD_URL = f'{API_HOST}{API_VERSION}/disk/resources/upload'
-DOWNLOAD_LINK_URL = f'{API_HOST}{API_VERSION}/disk/resources/download'
+from yacut.constants import REQUEST_UPLOAD_URL, DOWNLOAD_LINK_URL
 
 
 async def upload_file_to_disk(session, file_storage):
-    """Загружает ОДИН файл на Яндекс.Диск и возвращает ссылку."""
+    """Загружает файл на Яндекс.Диск и возвращает ссылку."""
     token = current_app.config.get('DISK_TOKEN')
     auth_headers = {'Authorization': f'OAuth {token}'}
-
     filename = file_storage.filename
-    # Путь в папке приложения (как требует Яндекс)
-    path = f'app:/{filename}'
-
-    # 1. Получаем ссылку для загрузки (GET)
+    path = 'app:' + f'/{filename}'
     async with session.get(
         REQUEST_UPLOAD_URL,
         headers=auth_headers,
         params={'path': path, 'overwrite': 'True'}
     ) as resp:
         data = await resp.json()
-        if resp.status != 200:
+        if resp.status != HTTPStatus.OK:
             raise Exception(data.get('message', 'Ошибка загрузки'))
         upload_url = data['href']
 
-    # 2. Загружаем сам файл (PUT)
     file_data = file_storage.read()
     async with session.put(upload_url, data=file_data) as resp:
-        if resp.status != 201:
+        if resp.status != HTTPStatus.CREATED:
             raise Exception('Ошибка при передаче файла на Диск')
-
         location = resp.headers.get('Location')
         location = urllib.parse.unquote(location)
         disk_path = location.replace('/disk', '')
 
-    # 3. Получаем постоянную ссылку на скачивание (GET)
     async with session.get(
         DOWNLOAD_LINK_URL,
         headers=auth_headers,
@@ -50,7 +40,7 @@ async def upload_file_to_disk(session, file_storage):
 
 
 async def upload_files_to_disk(files):
-    """Асинхронно загружает СПИСОК файлов и возвращает список ссылок."""
+    """Загружает список файлов и возвращает список ссылок."""
     async with aiohttp.ClientSession() as session:
         tasks = [
             asyncio.ensure_future(upload_file_to_disk(session, file))

@@ -1,8 +1,13 @@
+from http import HTTPStatus
+from flask import render_template
 from yacut import app
 
 
-@app.errorhandler(404)
+@app.errorhandler(HTTPStatus.NOT_FOUND)
 def page_not_found(error):
-    # Пока просто вернем текст, чтобы тест прошел.
-    # Шаблон добавим, когда будем делать HTML.
-    return '<h1>Страница не найдена</h1><p>Такой страницы нет.</p>', 404
+    return render_template('404.html'), HTTPStatus.NOT_FOUND
+
+
+@app.errorhandler(HTTPStatus.INTERNAL_SERVER_ERROR)
+def internal_error(error):
+    return render_template('500.html'), HTTPStatus.INTERNAL_SERVER_ERROR
