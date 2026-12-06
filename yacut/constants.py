@@ -8,13 +8,7 @@ MAX_GENERATION_ATTEMPTS = 100
 # Регулярное выражение для проверки кастомного ID
 SHORT_ID_REGEX = r'^[a-zA-Z0-9]+$'
 
-# Коды ответов HTTP (если где-то используем числа вместо HTTPStatus)
-HTTP_200_OK = 200
-HTTP_201_CREATED = 201
-HTTP_400_BAD_REQUEST = 400
-HTTP_404_NOT_FOUND = 404
-
-# Пути и URL для Яндекс.Диска
+# URL для Яндекс.Диска
 API_HOST = 'https://cloud-api.yandex.net/'
 API_VERSION = 'v1'
 REQUEST_UPLOAD_URL = f'{API_HOST}{API_VERSION}/disk/resources/upload'
